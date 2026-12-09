@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Botanica | Sensory & Hydroponic Gastronomy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a1610;
+            --bg-card: #112219;
+            --gold: #d4af37;
+            --gold-light: #f1d78a;
+            --text-light: #f4f1ea;
+            --text-muted: #b8c2bc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 22, 16, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .nav-brand {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            letter-spacing: 3px;
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .btn-portal {
+            border: 1px solid var(--gold);
+            padding: 8px 16px;
+            border-radius: 4px;
+            color: var(--gold) !important;
+        }
+
+        .btn-portal:hover {
+            background: var(--gold);
+            color: var(--bg-dark) !important;
+        }
+
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(10, 22, 16, 0.65), rgba(10, 22, 16, 0.85)), url('exterior.jpg') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            letter-spacing: 8px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            margin-bottom: 35px;
+        }
+
+        .btn-primary {
+            background-color: var(--gold);
+            color: var(--bg-dark);
+            padding: 14px 36px;
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--gold-light);
+            transform: translateY(-2px);
+        }
+
+        section {
+            padding: 90px 8%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title span {
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .section-title h2 {
+            font-size: 3rem;
+            letter-spacing: 2px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .card {
+            background: var(--bg-card);
+            padding: 40px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 6px;
+        }
+
+        .logo-box {
+            text-align: center;
+        }
+
+        .logo-box img {
+            max-width: 340px;
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            margin-bottom: 20px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-item {
+            background: var(--bg-card);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 6px;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+        }
+
+        .menu-item img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+        }
+
+        .menu-content {
+            padding: 25px;
+        }
+
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 12px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+            padding-bottom: 8px;
+        }
+
+        .menu-header h3 {
+            font-size: 1.5rem;
+        }
+
+        .price {
+            color: var(--gold);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .menu-category {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--gold-light);
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .space-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .space-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .space-card img {
+            width: 100%;
+            height: 360px;
+            object-fit: cover;
+        }
+
+        .space-card-body {
+            padding: 25px;
+        }
+
+        .video-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+            border: 2px solid rgba(212, 175, 55, 0.35);
+            border-radius: 8px;
+            overflow: hidden;
+            background: #000;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+        }
+
+        video {
+            width: 100%;
+            display: block;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .stat-box {
+            background: var(--bg-card);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 6px;
+        }
+
+        .stat-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.8rem;
+            color: var(--gold);
+            font-weight: 700;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-light);
+            margin-top: 5px;
+            display: block;
+        }
+
+        .stat-sub {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 8px;
+        }
+
+        footer {
+            background: #060e0a;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 60px 8% 30px;
+            text-align: center;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto 40px;
+            text-align: left;
+        }
+
+        .footer-grid h4 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        .footer-grid p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-top: 25px;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 900px) {
+            .grid-2, .space-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .hero h1 { font-size: 2.8rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="nav-brand">AURA BOTANICA</a>
+        <div class="nav-links">
+            <a href="#concept">Concept & Logo</a>
+            <a href="#menu">Menu</a>
+            <a href="#spaces">Architecture</a>
+            <a href="#video">Film</a>
+            <a href="#capacity">Operations & Chef</a>
+            <a href="#contact">Contact</a>
+            <a href="management.html" class="btn-portal">Staff Portal</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h1>Aura Botanica</h1>
+        <p>Where Vertical Indoor Farming Meets Multi-Sensory Gastronomy</p>
+        <a href="#menu" class="btn-primary">Explore Tasting Menu</a>
+    </header>
+
+    <section id="concept">
+        <div class="section-title">
+            <span>Our Philosophy</span>
+            <h2>Innovation & Brand Identity</h2>
+        </div>
+        <div class="grid-2">
+            <div class="card">
+                <h3 style="font-size: 2rem; margin-bottom: 15px;">The Innovative Concept</h3>
+                <p style="margin-bottom: 15px; color: var(--text-muted);">
+                    <strong>Aura Botanica</strong> is an innovative fine-dining concept that merges vertical indoor farming with multi-sensory gastronomy. Located in the heart of the city, our restaurant features a living, glass-walled hydroponic ecosystem where guests dine surrounded by the exact rare herbs, microgreens, and edible flowers harvested moments before plating.
+                </p>
+                <p style="color: var(--text-muted);">
+                    What makes Aura Botanica truly unique is our <strong>"Mood-to-Plate" AI Sommelier & Menu Experience</strong>. Upon arrival, guests complete a brief sensory and flavor-profile assessment on a tablet, allowing our culinary team to tailor aromatic pairings, lighting frequencies, and personalized tasting courses to match their emotional and physical state. By combining zero-kilometer vertical agriculture and zero-waste fermentation techniques, we redefine sustainable luxury.
+                </p>
+            </div>
+            <div class="card logo-box">
+                <img src="logo.jpg" alt="Aura Botanica Logo">
+                <h3 style="font-size: 1.8rem; margin-bottom: 10px;">The Story Behind Our Logo</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">
+                    The leaf represents the vitality of nature and our living hydroponic ecosystem, while the modern fork embodies contemporary gastronomy and culinary craft. Enclosed within a continuous golden circle, they symbolize our closed-loop, zero-waste sustainability and fine-dining harmony.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu">
+        <div class="section-title">
+            <span>Harvested in Seconds</span>
+            <h2>Signature Tasting Menu</h2>
+        </div>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <img src="starter.jpg" alt="Cured Sea Bass Carpaccio">
+                <div class="menu-content">
+                    <span class="menu-category">Starter</span>
+                    <div class="menu-header">
+                        <h3>Cured Sea Bass Carpaccio</h3>
+                        <span class="price">$24</span>
+                    </div>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">
+                        Thinly sliced sea bass cured with citrus salt, freshly harvested hydroponic microgreens, edible viola flowers, cold-pressed emerald herb oil, and fermented citrus foam.
+                    </p>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <img src="main_course.jpg" alt="Pan-Seared Heritage Duck Breast">
+                <div class="menu-content">
+                    <span class="menu-category">Main Course</span>
+                    <div class="menu-header">
+                        <h3>Heritage Duck Breast</h3>
+                        <span class="price">$42</span>
+                    </div>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">
+                        Crispy-skinned duck breast served with caramelized baby carrots, velvety parsnip purée, dark botanical jus, freshly picked red-veined sorrel, and edible nasturtium blossoms.
+                    </p>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <img src="drink.jpg" alt="The Botanist's Mist">
+                <div class="menu-content">
+                    <span class="menu-category">Botanical Elixir</span>
+                    <div class="menu-header">
+                        <h3>The Botanist's Mist</h3>
+                        <span class="price">$18</span>
+                    </div>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">
+                        Cold-pressed hydroponic basil and cucumber distillate, elderflower cordial, bergamot bitters, crowned with an aromatic rosemary-smoke bubble and a fresh edible blossom.
+                    </p>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <img src="dessert.jpg" alt="The Forest Floor Sphere">
+                <div class="menu-content">
+                    <span class="menu-category">Signature Dessert</span>
+                    <div class="menu-header">
+                        <h3>Forest Floor Sphere</h3>
+                        <span class="price">$19</span>
+                    </div>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">
+                        70% dark chocolate sphere dusted with ceremonial matcha moss over dark cacao soil, garnished with crystallized borage and viola flowers, yuzu gel pearls, and 24k edible gold leaf.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="spaces">
+        <div class="section-title">
+            <span>Architecture & Atmosphere</span>
+            <h2>Inside & Outside Aura Botanica</h2>
+        </div>
+        <div class="space-grid">
+            <div class="space-card">
+                <img src="exterior.jpg" alt="Aura Botanica Exterior">
+                <div class="space-card-body">
+                    <h3 style="font-size: 1.8rem; margin-bottom: 8px;">The Glass Facade (Exterior)</h3>
+                    <p style="color: var(--text-muted); font-size: 0.92rem;">
+                        Designed with dark forest-green steel, brushed brass, and floor-to-ceiling acoustic glass, our exterior showcases the glowing vertical indoor farms directly to the city street.
+                    </p>
+                </div>
+            </div>
+            <div class="space-card">
+                <img src="interior.jpg" alt="Aura Botanica Interior">
+                <div class="space-card-body">
+                    <h3 style="font-size: 1.8rem; margin-bottom: 8px;">Living Dining Room (Interior)</h3>
+                    <p style="color: var(--text-muted); font-size: 0.92rem;">
+                        Guests dine amidst climate-controlled hydroponic towers illuminated by circadian lighting, creating an intimate sensory sanctuary where every herb is harvested tableside.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="video">
+        <div class="section-title">
+            <span>Visual Story</span>
+            <h2>Promotional Film</h2>
+        </div>
+        <div class="video-wrapper">
+            <video controls preload="metadata">
+                <source src="promo.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </section>
+
+    <section id="capacity">
+        <div class="section-title">
+            <span>Operational Blueprint</span>
+            <h2>Capacity, Team & Executive Chef</h2>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-box">
+                <span class="stat-number">280 m²</span>
+                <span class="stat-label">Total Area</span>
+                <p class="stat-sub">Includes 65 m² vertical hydroponic glasshouse</p>
+            </div>
+            <div class="stat-box">
+                <span class="stat-number">24 Tables</span>
+                <span class="stat-label">Seating Capacity</span>
+                <p class="stat-sub">18 Main Dining + 6 Glasshouse VIP Booths (84 Seats)</p>
+            </div>
+            <div class="stat-box">
+                <span class="stat-number">16 Staff</span>
+                <span class="stat-label">Dedicated Team</span>
+                <p class="stat-sub">5 Chefs, 2 Agronomists, 6 Servers, 2 Mixologists, 1 Manager</p>
+            </div>
+            <div class="stat-box">
+                <span class="stat-number">105 / Day</span>
+                <span class="stat-label">Customer Turnover</span>
+                <p class="stat-sub">1.3x daily table turnover across evening services</p>
+            </div>
+        </div>
+
+        <div class="card" style="max-width: 900px; margin: 0 auto; text-align: center;">
+            <span style="font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold-light);">Founder & Culinary Director</span>
+            <h3 style="font-size: 2.4rem; margin: 10px 0 15px;">Chef Julian Vance</h3>
+            <p style="color: var(--text-muted); max-width: 750px; margin: 0 auto;">
+                A pioneer in sustainable gastronomy and urban agriculture, Chef Julian Vance founded Aura Botanica with a vision to eliminate the distance between harvest and plate. Trained in Michelin-starred kitchens across Copenhagen and Kyoto, he spent five years researching indoor hydroponic ecosystems alongside agricultural engineers before opening Aura Botanica.
+            </p>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-grid">
+            <div>
+                <h4>AURA BOTANICA</h4>
+                <p>Harvested in Seconds, Remembered Forever. Merging vertical farming with multi-sensory luxury gastronomy.</p>
+            </div>
+            <div>
+                <h4>Location & Hours</h4>
+                <p>420 Botanical Avenue, Design District, NY 10013</p>
+                <p>Tuesday – Sunday: 17:30 – 23:30</p>
+                <p>Closed on Mondays</p>
+            </div>
+            <div>
+                <h4>Reservations & Contact</h4>
+                <p>Phone: +1 (212) 555-0194</p>
+                <p>Email: reservations@aurabotanica.com</p>
+                <p>Instagram: @aurabotanica</p>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 Aura Botanica Gastronomy. All Rights Reserved. | <a href="management.html" style="color: var(--gold); text-decoration: none;">Restaurant Service Management System</a>
+        </div>
+    </footer>
+
+</body>
+</html>
