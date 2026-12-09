@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Botanica | Service Area Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a1610;
+            --bg-panel: #112219;
+            --bg-card: #162c21;
+            --gold: #d4af37;
+            --text-light: #f4f1ea;
+            --text-muted: #9eb0a6;
+            --green: #2ecc71;
+            --red: #e74c3c;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            min-height: 100vh;
+        }
+        header {
+            background: #07100b;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+            padding: 18px 4%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .brand h1 {
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--gold);
+            font-size: 1.7rem;
+            letter-spacing: 2px;
+        }
+        .brand span {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+        .nav-btn {
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            text-decoration: none;
+            padding: 9px 18px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+        .nav-btn:hover {
+            background: var(--gold);
+            color: var(--bg-dark);
+            font-weight: 600;
+        }
+        .kpi-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            padding: 25px 4%;
+        }
+        .kpi-card {
+            background: var(--bg-panel);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 6px;
+            padding: 20px;
+        }
+        .kpi-card small {
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-size: 0.72rem;
+            letter-spacing: 1.2px;
+        }
+        .kpi-card h2 {
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--gold);
+            font-size: 2.2rem;
+            margin: 6px 0;
+        }
+        .kpi-card p {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1.7fr 1fr;
+            gap: 25px;
+            padding: 0 4% 40px;
+        }
+        .panel {
+            background: var(--bg-panel);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 8px;
+            padding: 25px;
+        }
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+        }
+        .panel-header h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            color: var(--gold);
+        }
+        .legend {
+            display: flex;
+            gap: 15px;
+            font-size: 0.8rem;
+        }
+        .dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 5px;
+        }
+        .tables-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 12px;
+        }
+        .table-box {
+            background: var(--bg-card);
+            border: 2px solid var(--green);
+            border-radius: 6px;
+            padding: 14px 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .table-box.occupied {
+            border-color: var(--red);
+            background: rgba(231, 76, 60, 0.12);
+        }
+        .table-box.selected {
+            box-shadow: 0 0 0 3px var(--gold);
+            transform: scale(1.03);
+        }
+        .table-box strong {
+            display: block;
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+        .table-box span {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .status-free { color: var(--green); }
+        .status-occ { color: #ff7675; }
+        .order-details {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .order-list {
+            background: var(--bg-dark);
+            border-radius: 6px;
+            padding: 15px;
+            min-height: 150px;
+            max-height: 220px;
+            overflow-y: auto;
+        }
+        .order-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 7px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            font-size: 0.88rem;
+        }
+        .menu-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        button {
+            background: var(--bg-card);
+            color: var(--text-light);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            padding: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.78rem;
+            transition: 0.2s;
+        }
+        button:hover {
+            background: var(--gold);
+            color: var(--bg-dark);
+            font-weight: 600;
+        }
+        .btn-action {
+            background: var(--gold);
+            color: var(--bg-dark);
+            font-weight: 600;
+            padding: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .btn-close-bill {
+            background: #c0392b;
+            border-color: #c0392b;
+            color: #fff;
+            font-weight: 600;
+            padding: 12px;
+            text-transform: uppercase;
+        }
+        .btn-close-bill:hover {
+            background: #e74c3c;
+            color: #fff;
+        }
+        .bottom-section {
+            padding: 0 4% 50px;
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 25px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+        th, td {
+            text-align: left;
+            padding: 12px 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+        th {
+            color: var(--gold);
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+        }
+        .badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.72rem;
+            background: rgba(46, 204, 113, 0.15);
+            color: var(--green);
+        }
+        .bar-wrap { margin-bottom: 15px; }
+        .bar-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            margin-bottom: 5px;
+        }
+        .bar-bg {
+            background: var(--bg-dark);
+            height: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        .bar-fill {
+            background: var(--gold);
+            height: 100%;
+        }
+        @media (max-width: 1000px) {
+            .kpi-bar { grid-template-columns: repeat(2, 1fr); }
+            .dashboard, .bottom-section { grid-template-columns: 1fr; }
+            .tables-grid { grid-template-columns: repeat(4, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="brand">
+            <h1>AURA BOTANICA — SERVICE MANAGEMENT</h1>
+            <span>Live Floor Plan, Order POS, Turnover Analytics & Staff Roster</span>
+        </div>
+        <a href="index.html" class="nav-btn">&larr; Back to Restaurant Website</a>
+    </header>
+
+    <div class="kpi-bar">
+        <div class="kpi-card">
+            <small>Table Occupancy</small>
+            <h2 id="kpi-occupancy">10 / 24</h2>
+            <p id="kpi-occ-rate">41.7% Active Service Area</p>
+        </div>
+        <div class="kpi-card">
+            <small>Table Turnover Rate</small>
+            <h2 id="kpi-turnover">1.35x</h2>
+            <p>Avg. Dining Duration: 88 mins</p>
+        </div>
+        <div class="kpi-card">
+            <small>Daily Guests Served</small>
+            <h2 id="kpi-guests">98</h2>
+            <p>Target Capacity: 95–110 Guests/Day</p>
+        </div>
+        <div class="kpi-card">
+            <small>Active Service Revenue</small>
+            <h2 id="kpi-revenue">$1,184</h2>
+            <p>Live open & closed evening checks</p>
+        </div>
+    </div>
+
+    <div class="dashboard">
+        <div class="panel">
+            <div class="panel-header">
+                <h3>Service Area Floor Plan (24 Tables)</h3>
+                <div class="legend">
+                    <span><i class="dot" style="background: var(--green);"></i>Available (Not Occupied)</span>
+                    <span><i class="dot" style="background: var(--red);"></i>Occupied</span>
+                </div>
+            </div>
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 15px;">
+                Tables T1–T18: Main Dining Room | Tables VIP19–VIP24: Hydroponic Glasshouse Booths. Click any table to manage orders.
+            </p>
+            <div class="tables-grid" id="tables-grid"></div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-header">
+                <h3 id="selected-table-title">Table T2 — Order Terminal</h3>
+                <span id="selected-table-badge" class="badge">Occupied</span>
+            </div>
+            <div class="order-details" id="terminal-body">
+                <p style="font-size: 0.85rem; color: var(--text-muted);" id="table-meta">Assigned Server: Marcus Sterling | Seats: 4</p>
+                <div class="order-list" id="order-list"></div>
+                <div style="display: flex; justify-content: space-between; font-weight: 600; font-size: 1.05rem; color: var(--gold);">
+                    <span>Current Table Total:</span>
+                    <span id="table-total">$0</span>
+                </div>
+                <div id="controls-area"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="bottom-section">
+        <div class="panel">
+            <div class="panel-header">
+                <h3>Active Service Area Employees (16 Total Staff)</h3>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Employee Name</th>
+                        <th>Role</th>
+                        <th>Assigned Zone</th>
+                        <th>Shift Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Julian Vance</td>
+                        <td>Executive Chef & Founder</td>
+                        <td>Pass & Sensory Kitchen</td>
+                        <td><span class="badge">On Duty</span></td>
+                    </tr>
+                    <tr>
+                        <td>Elena Rostova</td>
+                        <td>Lead Sensory Server</td>
+                        <td>Tables T1 – T6</td>
+                        <td><span class="badge">On Duty</span></td>
+                    </tr>
+                    <tr>
+                        <td>Marcus Sterling</td>
+                        <td>Senior Server</td>
+                        <td>Tables T7 – T12</td>
+                        <td><span class="badge">On Duty</span></td>
+                    </tr>
+                    <tr>
+                        <td>Clara Lindqvist</td>
+                        <td>VIP Glasshouse Specialist</td>
+                        <td>VIP Booths 19 – 24</td>
+                        <td><span class="badge">On Duty</span></td>
+                    </tr>
+                    <tr>
+                        <td>Soren Thorne</td>
+                        <td>Head Botanical Mixologist</td>
+                        <td>Elixir Bar & Pairings</td>
+                        <td><span class="badge">On Duty</span></td>
+                    </tr>
+                    <tr>
+                        <td>Dr. Maya Lin</td>
+                        <td>Hydroponic Agronomist</td>
+                        <td>Tableside Micro-Harvest</td>
+                        <td><span class="badge">On Duty</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="panel">
+            <div class="panel-header">
+                <h3>Table Turnover Statistics (Evening Service)</h3>
+            </div>
+            <div class="bar-wrap">
+                <div class="bar-label"><span>17:30 – 19:30 (Early Seating)</span><span>92% Turnover</span></div>
+                <div class="bar-bg"><div class="bar-fill" style="width: 92%;"></div></div>
+            </div>
+            <div class="bar-wrap">
+                <div class="bar-label"><span>19:30 – 21:30 (Prime Tasting)</span><span>100% Turnover</span></div>
+                <div class="bar-bg"><div class="bar-fill" style="width: 100%;"></div></div>
+            </div>
+            <div class="bar-wrap">
+                <div class="bar-label"><span>21:30 – 23:30 (Late Lounge)</span><span>68% Turnover</span></div>
+                <div class="bar-bg"><div class="bar-fill" style="width: 68%;"></div></div>
+            </div>
+            <div class="bar-wrap">
+                <div class="bar-label"><span>VIP Glasshouse Booths</span><span>1.5x Daily Turns</span></div>
+                <div class="bar-bg"><div class="bar-fill" style="width: 85%;"></div></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const menuItems = [
+            { name: "Sea Bass Carpaccio", price: 24 },
+            { name: "Heritage Duck Breast", price: 42 },
+            { name: "The Botanist's Mist", price: 18 },
+            { name: "Forest Floor Sphere", price: 19 }
+        ];
+        const servers = ["Elena Rostova", "Marcus Sterling", "Liam Vance", "Clara Lindqvist"];
+        let tables = [];
+        for (let i = 1; i <= 24; i++) {
+            const isVip = i > 18;
+            const initiallyOccupied = [2, 4, 5, 8, 11, 14, 19, 20, 22, 24].includes(i);
+            let initialOrders = initiallyOccupied ? [menuItems[0], menuItems[1], menuItems[2]] : [];
+            tables.push({
+                id: i,
+                label: isVip ? `VIP-${i}` : `T-${i}`,
+                seats: isVip ? 4 : (i % 2 === 0 ? 4 : 2),
+                server: isVip ? "Clara Lindqvist" : servers[i % 3],
+                occupied: initiallyOccupied,
+                orders: initialOrders
+            });
+        }
+        let selectedTableId = 2;
+        let closedRevenue = 344;
+        let totalGuestsServed = 98;
+        let completedTurns = 32;
+
+        function renderTables() {
+            const grid = document.getElementById("tables-grid");
+            grid.innerHTML = "";
+            let occupiedCount = 0;
+            let openRevenue = 0;
+            tables.forEach(t => {
+                if (t.occupied) occupiedCount++;
+                t.orders.forEach(o => openRevenue += o.price);
+                const div = document.createElement("div");
+                div.className = `table-box ${t.occupied ? 'occupied' : ''} ${t.id === selectedTableId ? 'selected' : ''}`;
+                div.innerHTML = `<strong>${t.label}</strong><span class="${t.occupied ? 'status-occ' : 'status-free'}">${t.occupied ? 'Occupied' : 'Available'}</span>`;
+                div.onclick = () => { selectedTableId = t.id; renderTables(); renderTerminal(); };
+                grid.appendChild(div);
+            });
+            document.getElementById("kpi-occupancy").innerText = `${occupiedCount} / 24`;
+            document.getElementById("kpi-occ-rate").innerText = `${((occupiedCount / 24) * 100).toFixed(1)}% Active Service Area`;
+            document.getElementById("kpi-revenue").innerText = `$${(closedRevenue + openRevenue).toLocaleString()}`;
+            document.getElementById("kpi-guests").innerText = totalGuestsServed;
+            document.getElementById("kpi-turnover").innerText = `${(completedTurns / 24).toFixed(2)}x`;
+        }
+
+        function renderTerminal() {
+            const table = tables.find(t => t.id === selectedTableId);
+            document.getElementById("selected-table-title").innerText = `Table ${table.label} — Order Terminal`;
+            const badge = document.getElementById("selected-table-badge");
+            badge.innerText = table.occupied ? "Occupied" : "Available";
+            badge.style.color = table.occupied ? "#ff7675" : "#2ecc71";
+            badge.style.background = table.occupied ? "rgba(231, 76, 60, 0.15)" : "rgba(46, 204, 113, 0.15)";
+            document.getElementById("table-meta").innerText = `Assigned Server: ${table.server} | Capacity: ${table.seats} Seats`;
+            const orderList = document.getElementById("order-list");
+            const controls = document.getElementById("controls-area");
+            let total = 0;
+
+            if (!table.occupied) {
+                orderList.innerHTML = `<p style="color: var(--text-muted); font-size: 0.85rem;">Table is currently vacant. Click below to seat guests.</p>`;
+                document.getElementById("table-total").innerText = "$0";
+                controls.innerHTML = `<button class="btn-action" style="width:100%;" onclick="seatGuests()">+ Seat Guests & Open Table</button>`;
+            } else {
+                orderList.innerHTML = table.orders.length === 0
+                    ? `<p style="color: var(--text-muted); font-size: 0.85rem;">Guests seated. Select dishes below.</p>`
+                    : table.orders.map(item => { total += item.price; return `<div class="order-row"><span>${item.name}</span><span>$${item.price}</span></div>`; }).join("");
+                document.getElementById("table-total").innerText = `$${total}`;
+                let btnsHtml = `<p style="font-size:0.75rem; color:var(--text-muted); margin-bottom:8px;">Quick Add Menu Item:</p><div class="menu-buttons" style="margin-bottom:12px;">`;
+                menuItems.forEach((m, i) => { btnsHtml += `<button onclick="addOrder(${i})">+ ${m.name} ($${m.price})</button>`; });
+                btnsHtml += `</div><button class="btn-close-bill" style="width:100%;" onclick="closeBill()">Settle Bill & Free Table</button>`;
+                controls.innerHTML = btnsHtml;
+            }
+        }
+
+        function seatGuests() {
+            const table = tables.find(t => t.id === selectedTableId);
+            table.occupied = true;
+            table.orders = [];
+            totalGuestsServed += table.seats;
+            renderTables(); renderTerminal();
+        }
+        function addOrder(idx) {
+            const table = tables.find(t => t.id === selectedTableId);
+            table.orders.push(menuItems[idx]);
+            renderTables(); renderTerminal();
+        }
+        function closeBill() {
+            const table = tables.find(t => t.id === selectedTableId);
+            table.orders.forEach(o => closedRevenue += o.price);
+            table.occupied = false;
+            table.orders = [];
+            completedTurns++;
+            renderTables(); renderTerminal();
+        }
+        renderTables();
+        renderTerminal();
+    </script>
+</body>
+</html>
